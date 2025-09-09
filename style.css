@@ -1,0 +1,110 @@
+* {
+  /* Reset default margin and padding */
+    margin:0;  
+    padding:0;  
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f0e6d2; 
+}
+
+nav ul {
+  /*Put links in a row*/ 
+  display: flex;   
+   /*Space between links*/ 
+   gap: 1rem;   
+    /*Center nav bar*/
+  justify-content: center;          
+  padding: 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: #ffd700;             
+  background: #0d1b2a;        
+  padding:10px 20px;
+  margin:0 8px;
+  border-radius: 10px;
+  border: 1px solid #ffd700;  
+  font-family: 'Cinzel', serif; 
+  /* Allows a smooth hover */
+  transition: 0.3s ease;
+}
+
+nav a:hover {
+  background: #4b0082;         
+  color: #ffecb3; 
+/* gives a glowing aura */
+  box-shadow: 0 0 12px #ffd700; 
+}
+
+
+h1 {
+    text-align: center;
+    margin-top: 20px;
+    font-family: "Unical Antiqua", Cinzel, serif;
+    font-size: 50px;
+    color: #722f37;
+    text-shadow: 0 0 8px #ffd700;
+}
+
+p {
+    font-family: "Lora", Cinzel, serif;
+    font-size: 18px;
+    color: #b08d57;
+    line-height: 1.6;
+    margin: 20px;
+    padding: 0 20px;
+    text-align: justify;
+}
+
+h2,h3 {
+    text-align: center ;
+    font-family: "Cinzel", serif;
+    font-size: 24px;
+    color: #722f37;
+    margin: 20px 0 10px 0;
+    text-shadow: 0 0 8px #ffd700;
+}
+
+.creatures {
+  color: #595959;               
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3); 
+  max-width: 400px;
+  margin: 20px auto;           
+  font-family: 'Cinzel', serif; 
+}
+
+.creatures ul {
+  list-style: none;   
+}
+
+.creatures li {
+  margin: 6px 0;
+  padding: 8px 12px;
+  border: 1px solid #ffd700;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.creatures li::before {
+  content: "✦";      
+  color: #ffd700;      
+  font-size: 18px;
+  margin-right: 8px;
+  left: -20px;         
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    background-color: #0d1b2a;
+    color: #ffd700;
+    font-family: 'Cinzel', serif;
+    font-style: italic;
+    width: 100%;
+    bottom: 0;
+}
