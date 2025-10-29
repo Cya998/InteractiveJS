@@ -6,7 +6,29 @@
 }
 
 body {
-    background-color: #f0e6d2; 
+    background-color: #f1a9de; 
+}
+
+#OpenSignup{
+  display: flex;
+  justify-content: center;
+  margin:0 auto;
+  padding: 12px 24px;
+  background-color: #cae1f5;        
+  color: #625ee7; 
+  border: 1px #121212 solid;
+  border-radius: 10px;
+  font-family: 'Cinzel', serif; 
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#OpenSignup:hover {
+  background: #4b0082;         
+  color: #ffecb3; 
+/* gives a glowing aura */
+  box-shadow: 0 0 12px #ffd700; 
 }
 
 nav ul {
@@ -17,16 +39,21 @@ nav ul {
     /*Center nav bar*/
   justify-content: center;          
   padding: 0;
+  margin: 0;
+}
+
+nav li{
+  display: inline;
 }
 
 nav a {
   text-decoration: none;
-  color: #ffd700;             
-  background: #0d1b2a;        
+  color: #625ee7;             
+  background: #cae1f5;        
   padding:10px 20px;
   margin:0 8px;
   border-radius: 10px;
-  border: 1px solid #ffd700;  
+  border: 1px solid #121212;  
   font-family: 'Cinzel', serif; 
   /* Allows a smooth hover */
   transition: 0.3s ease;
@@ -45,14 +72,14 @@ h1 {
     margin-top: 20px;
     font-family: "Unical Antiqua", Cinzel, serif;
     font-size: 50px;
-    color: #722f37;
-    text-shadow: 0 0 8px #ffd700;
+    color: #080808;
+    text-shadow: 0 0 8px #4a933e;
 }
 
 p {
     font-family: "Lora", Cinzel, serif;
     font-size: 18px;
-    color: #b08d57;
+    color: #020202;
     line-height: 1.6;
     margin: 20px;
     padding: 0 20px;
@@ -63,16 +90,16 @@ h2,h3 {
     text-align: center ;
     font-family: "Cinzel", serif;
     font-size: 24px;
-    color: #722f37;
+    color: #090909;
     margin: 20px 0 10px 0;
-    text-shadow: 0 0 8px #ffd700;
+    text-shadow: 0 0 8px #8eb953;
 }
 
 .creatures {
-  color: #595959;               
+  color: #050505;               
   padding: 20px;
   border-radius: 15px;
-  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3); 
+  box-shadow: 0 0 20px rgba(67, 97, 56, 0.523); 
   max-width: 400px;
   margin: 20px auto;           
   font-family: 'Cinzel', serif; 
@@ -85,7 +112,7 @@ h2,h3 {
 .creatures li {
   margin: 6px 0;
   padding: 8px 12px;
-  border: 1px solid #ffd700;
+  border: 1px solid #000000;
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.05);
 }
@@ -98,11 +125,145 @@ h2,h3 {
   left: -20px;         
 }
 
+/* ===========================
+   Modal Overlay
+=========================== */
+#signupModal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1; 
+  left: 0;
+  top: 0;
+  width: 50%;
+  height: 50%;
+  overflow: auto; /* Scroll if needed */
+  background-color: rgba(234, 229, 229, 0.6); 
+  transition: 0.3s ease;
+  align-items: center;
+}
+
+/* ===========================
+   Modal Content Box
+=========================== */
+#signupModal-content {
+  background-color: #629cf1; /* White box */
+  color:rgb(8, 8, 8)3; /* Text color */
+  margin: 10% auto; /* Center vertically and horizontally */
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 8px 20px rgba(38, 58, 86, 0.3);
+  font-family: 'Cinzel', serif;
+  position: relative;
+  animation: bounceIn 0.6s ease;
+}
+
+/* ===========================
+   Close Button (×)
+=========================== */
+.close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #030303;
+  transition: color 0.2s ease;
+}
+
+.close:hover {
+  color: #e74c3c; /* Red on hover */
+}
+
+/* ===========================
+   Form Inputs
+=========================== */
+#signupModal-content input {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 8px 0;
+  border: 2px solid #0f0f0f;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s ease;
+}
+
+#signupModal-content input:focus {
+  border-color: #007bff; /* Blue on focus */
+  outline: none;
+}
+
+/* ===========================
+   Show/Hide Password Button
+=========================== */
+.password-container {
+  display: flex;
+  align-items: center;
+}
+
+.password-container button {
+  margin-left: 8px;
+  padding: 8px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-size: 18px;
+}
+
+/* ===========================
+   Submit Button
+=========================== */
+#Submit{
+  width: 20%;
+  padding: 12px;
+  margin-top: 15px;
+  background-color: #007bff;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#Submit:hover {
+  background-color: #0056b3;
+}
+
+/* ===========================
+   Error Messages
+=========================== */
+.error-message {
+  color: red;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+/* ===========================
+   Animations
+=========================== */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  60% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
 footer {
     text-align: center;
     padding: 10px;
-    background-color: #0d1b2a;
-    color: #ffd700;
+    background-color: #f1a9de;
+    color: #000000;
     font-family: 'Cinzel', serif;
     font-style: italic;
     width: 100%;

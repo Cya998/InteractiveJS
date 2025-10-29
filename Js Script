@@ -1,0 +1,105 @@
+// Part one:Event Handling,button to open the signup modal
+const openbtn = document.getElementById('OpenSignup');
+const modal = document.getElementById('signupModal');
+//links nav button to modal
+openbtn.addEventListener ('click', () => {
+    modal.style.display = 'flex';
+})
+
+
+//Part two:Interactive modal
+const closebtn = document.getElementById('closeModal');
+//links close button to modal
+closebtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+})
+//closes modal when clicking outside of it
+window.addEventListener("click", (e) => {
+  if (e.target === modal)
+    modal.style.display = "none";
+});
+
+//Part three:Form validation
+const form = document.getElementById("signupForm");
+const Modal = document.getElementById('signupModal');
+const confirmation = document.createElement("div");
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault(); // stop form from submitting right away
+
+ // Create and style confirmation message
+  confirmation.textContent = "🎉 Welcome aboard brave soul! Your quest begins now.";
+  confirmation.style.color = "green";
+  confirmation.style.textAlign = "center";
+  confirmation.style.marginTop = "10px";
+
+  // Append it below the form
+  form.appendChild(confirmation);
+
+  // Optionally clear input fields
+  form.reset();
+
+  // Wait a few seconds before closing the modal
+  setTimeout(() => {
+    modal.style.display = "none";
+    confirmation.remove();
+  }, 2000);
+});
+
+ //Name validation
+const nameInput = document.getElementById("name");
+const nameError = document.getElementById("nameError");
+
+nameInput.addEventListener("input", () => {
+  const nameValue = nameInput.value.trim();
+
+  if (nameValue === "") {
+    nameError.textContent = "Fill it up warrior..";
+  } else if (!/^[A-Za-z\s]+$/.test(nameValue)) {
+    nameError.textContent = "Unless your name is from another realm, use letters only.";
+  } else {
+    nameError.textContent = "";
+  }
+});
+
+//Email validation
+const emailInput = document.getElementById("email");
+const emailError = document.getElementById("emailError");
+
+emailInput.addEventListener("input", () => {
+  const emailValue = emailInput.value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (emailValue === "") {
+        emailError.textContent = "Spellmail is required.";
+    } else if (!emailPattern.test(emailValue)) {
+        emailError.textContent = "Enter a valid spellmail address.";
+    } else {
+        emailError.textContent = "";
+    }   
+});
+
+//Password validation 
+const passwordInput = document.getElementById("password");
+const passwordError = document.getElementById("passwordError");
+const togglebtn = document.getElementById("togglePassword");
+
+//Toggle password visibility
+togglebtn.addEventListener("click", () => {
+    const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+    passwordInput.setAttribute("type", type);
+    togglebtn.textContent = type === "password" ? "🙈" : "🙉";
+});
+
+form.addEventListener("submit", (e) => {
+  const password = passwordInput.value;
+  
+  // At least one uppercase, one lowercase, one number, one special character, and 8+ characters
+  const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+  if (!passwordPattern.test(password)) {
+    e.preventDefault(); // Stop form submission
+    passwordError.textContent = "Razzle dazzle it up.Password must include upper/lowercase letters, a number, and a special character.";
+  } else {
+    passwordError.textContent = ""; // clear error
+  }
+});
